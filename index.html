@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Unit 4 - Interactive Exam</title>
+<style>
+:root {
+  --blue:#2563a6;
+  --light:#eef6ff;
+  --green:#168653;
+  --red:#d94b4b;
+  --ink:#233044;
+  --muted:#718096;
+  --gold:#f2b84b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f1f5f9;
+  color:var(--ink);
+}
+header {
+  background:linear-gradient(130deg,#174b82,#3284c7);
+  color:white;
+  padding:28px 18px;
+  text-align:center;
+}
+header h1 { margin:0 0 8px; font-size:clamp(25px,5vw,36px); }
+header p { margin:0; opacity:.9; }
+.container {
+  max-width:850px;
+  margin:22px auto;
+  padding:0 14px 35px;
+}
+.panel {
+  background:white;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 5px 20px #1c36551a;
+}
+.topline {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:13px;
+}
+.progress {
+  height:10px;
+  background:#e5edf5;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+.progress div {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#35a6d9,#168653);
+  transition:width .3s;
+}
+.category {
+  display:inline-block;
+  background:#e8f2ff;
+  color:#24609a;
+  border-radius:20px;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+.question {
+  font-size:clamp(20px,4vw,25px);
+  line-height:1.35;
+  font-weight:bold;
+  margin:0 0 22px;
+}
+.options {
+  display:grid;
+  gap:12px;
+}
+.option {
+  border:2px solid #dce5ef;
+  background:white;
+  padding:15px 16px;
+  border-radius:12px;
+  text-align:left;
+  font-size:16px;
+  cursor:pointer;
+  transition:.15s;
+  color:var(--ink);
+}
+.option:hover:not(:disabled) {
+  border-color:var(--blue);
+  background:#f5faff;
+  transform:translateY(-1px);
+}
+.option:disabled { cursor:default; opacity:1; }
+.option.correct {
+  border-color:var(--green);
+  background:#e9f8ef;
+  color:#126b40;
+  font-weight:bold;
+}
+.option.wrong {
+  border-color:var(--red);
+  background:#fff0f0;
+  color:#a52e2e;
+}
+.feedback {
+  display:none;
+  margin-top:18px;
+  padding:15px;
+  border-radius:12px;
+  line-height:1.5;
+}
+.feedback.show { display:block; }
+.feedback.good { background:#e9f8ef; border-left:5px solid var(--green); }
+.feedback.bad { background:#fff0f0; border-left:5px solid var(--red); }
+.feedback strong { display:block; margin-bottom:5px; }
+.actions {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:22px;
+}
+button.main {
+  border:0;
+  border-radius:11px;
+  padding:13px 20px;
+  background:var(--blue);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.main:disabled {
+  background:#aebdca;
+  cursor:not-allowed;
+}
+button.secondary {
+  background:#e8eef5;
+  color:#34465b;
+}
+button.main:hover:not(:disabled) { filter:brightness(1.08); }
+.start {
+  text-align:center;
+  padding:20px 5px;
+}
+.start h2 { color:var(--blue); font-size:27px; }
+.start p { line-height:1.6; color:#526174; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:20px 0;
+}
+.stat {
+  background:#f1f6fb;
+  border-radius:12px;
+  padding:14px 5px;
+}
+.stat strong {
+  display:block;
+  font-size:24px;
+  color:var(--blue);
+}
+.stat span { font-size:12px; color:var(--muted); }
+.result {
+  display:none;
+  text-align:center;
+}
+.result h2 { color:var(--blue); font-size:29px; }
+.score-circle {
+  width:150px;
+  height:150px;
+  margin:20px auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#e9f4ff;
+  border:9px solid #3284c7;
+}
+.score-circle strong { font-size:37px; color:var(--blue); }
+.review {
+  text-align:left;
+  margin-top:25px;
+}
+.review-item {
+  background:#f6f8fb;
+  padding:13px;
+  border-radius:10px;
+  margin:10px 0;
+  border-left:4px solid var(--red);
+  line-height:1.5;
+}
+.review-item p { margin:5px 0; }
+.review-item .answer { color:var(--green); font-weight:bold; }
+.review-item .your { color:var(--red); }
+.small { font-size:13px; color:var(--muted); }
+footer { text-align:center; color:var(--muted); font-size:12px; padding:15px; }
+@media(max-width:520px) {
+  .panel { padding:17px; }
+  .actions { flex-direction:column; }
+  .actions button { width:100%; }
+  .stats { gap:6px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧬 SCIENCE - UNIT 4</h1>
+  <p>Health, diseases, medical care and healthy habits</p>
+</header>
+
+<main class="container">
+  <section class="panel" id="startScreen">
+    <div class="start">
+      <div style="font-size:55px">🩺</div>
+      <h2>Are you ready for the exam?</h2>
+      <p>
+        Test your knowledge of Unit 4!<br>
+        Read each question carefully and choose the correct answer.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>45</strong><span>QUESTIONS</span></div>
+        <div class="stat"><strong>3</strong><span>OPTIONS</span></div>
+        <div class="stat"><strong>100%</strong><span>ENGLISH</span></div>
+      </div>
+      <p class="small">
+        You will get feedback after every answer.<br>
+        At the end, you can review your mistakes.
+      </p>
+      <button class="main" onclick="startExam()">START EXAM →</button>
+    </div>
+  </section>
+
+  <section class="panel" id="examScreen" style="display:none">
+    <div class="topline">
+      <span id="counter">Question 1 of 45</span>
+      <span id="score">Correct answers: 0</span>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <span class="category" id="category">HEALTH</span>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="actions">
+      <button class="main secondary" onclick="quitExam()">EXIT</button>
+      <button class="main" id="nextBtn" onclick="nextQuestion()" disabled>NEXT QUESTION →</button>
+    </div>
+  </section>
+
+  <section class="panel result" id="resultScreen">
+    <div style="font-size:55px" id="resultIcon">🏆</div>
+    <h2 id="resultTitle">Exam completed!</h2>
+    <p id="resultMessage"></p>
+    <div class="score-circle">
+      <strong id="finalScore">0%</strong>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="rightCount">0</strong><span>CORRECT</span></div>
+      <div class="stat"><strong id="wrongCount">0</strong><span>INCORRECT</span></div>
+      <div class="stat"><strong id="grade">0/10</strong><span>GRADE</span></div>
+    </div>
+    <button class="main" onclick="restartExam()">TRY AGAIN ↻</button>
+    <div class="review" id="review"></div>
+  </section>
+</main>
+
+<footer>SCIENCE UNIT 4 · Interactive revision for Year 5</footer>
+
+<script>
+const questions = [
+{
+ c:"HEALTH",
+ q:"What is health?",
+ a:["A state of complete physical, mental and social well-being.",
+    "Only being free from illnesses.",
+    "Being physically strong."],
+ correct:0,
+ e:"The WHO defines health as complete physical, mental and social well-being."
+},
+{
+ c:"HEALTH",
+ q:"What are the three aspects of health?",
+ a:["Physical, emotional and financial health.",
+    "Physical, mental and social health.",
+    "Mental, environmental and physical health."],
+ correct:1,
+ e:"The three aspects are physical health, mental health and social health."
+},
+{
+ c:"HEALTH",
+ q:"When are we physically healthy?",
+ a:["When we have many friends.",
+    "When we feel happy all the time.",
+    "When our body functions correctly and we do not suffer from diseases or accidents."],
+ correct:2,
+ e:"Physical health means that our body functions correctly."
+},
+{
+ c:"HEALTH",
+ q:"What is mental health?",
+ a:["Feeling happy with yourself, having good relationships and controlling your emotions.",
+    "Having strong muscles.",
+    "Living in a clean house."],
+ correct:0,
+ e:"Mental health is related to feelings, relationships and controlling emotions."
+},
+{
+ c:"HEALTH",
+ q:"What affects our social health?",
+ a:["Only the food we eat.",
+    "The conditions in which we are born, grow, work and live.",
+    "Only the amount of exercise we do."],
+ correct:1,
+ e:"Our social health is affected by the conditions in which we are born, grow, work and live."
+},
+{
+ c:"HEALTH CARE SYSTEMS",
+ q:"What is primary care?",
+ a:["Urgent medical attention.",
+    "An operation in a hospital.",
+    "The first medical help we receive at a health centre."],
+ correct:2,
+ e:"Primary care is the first medical help we receive at our health centre."
+},
+{
+ c:"HEALTH CARE SYSTEMS",
+ q:"When do we receive hospital care?",
+ a:["When we need more tests or specialist treatment.",
+    "Every time we have a small cut.",
+    "When we need to brush our teeth."],
+ correct:0,
+ e:"A health centre can send us to a hospital for more tests or specialist treatment."
+},
+{
+ c:"HEALTH CARE SYSTEMS",
+ q:"When do we call the emergency services?",
+ a:["When we need a routine check-up.",
+    "When we need urgent medical attention.",
+    "When we want a vaccination card."],
+ correct:1,
+ e:"We call emergency services when urgent medical attention is needed."
+},
+{
+ c:"HEALTH CARE SYSTEMS",
+ q:"What is the emergency telephone number in Spain?",
+ a:["911",
+    "999",
+    "112"],
+ correct:2,
+ e:"112 is the emergency number in Spain and in all European Union countries."
+},
+{
+ c:"HEALTH CARE SYSTEMS",
+ q:"What does the WHO say about health care services?",
+ a:["They should be universal.",
+    "They should only be available in hospitals.",
+    "They should only be available to children."],
+ correct:0,
+ e:"Health care services should be universal, so everyone can use the services they need."
+},
+{
+ c:"HEALTH CARE SYSTEMS",
+ q:"How are public health services supported?",
+ a:["By school activities.",
+    "By taxes paid by people.",
+    "By sports competitions."],
+ correct:1,
+ e:"People pay taxes that support public health services."
+},
+{
+ c:"HEALTH CARE SYSTEMS",
+ q:"Which people work in the public health system?",
+ a:["Only doctors.",
+    "Only nurses and teachers.",
+    "Doctors, nurses, laboratory assistants, psychologists and many other workers."],
+ correct:2,
+ e:"Many different professionals work in the public health system."
+},
+{
+ c:"DISEASES",
+ q:"What are the two large groups of diseases?",
+ a:["Infectious and non-infectious diseases.",
+    "Physical and mental diseases.",
+    "Short and long diseases."],
+ correct:0,
+ e:"Diseases can be classified as infectious or non-infectious."
+},
+{
+ c:"DISEASES",
+ q:"What are pathogens?",
+ a:["Medicines that cure diseases.",
+    "Germs and viruses that can cause diseases.",
+    "Healthy foods that protect our body."],
+ correct:1,
+ e:"Pathogens are germs and viruses that can cause disease in humans."
+},
+{
+ c:"DISEASES",
+ q:"Which of these is a pathogen?",
+ a:["A vegetable.",
+    "A muscle.",
+    "A bacterium."],
+ correct:2,
+ e:"Bacteria are one type of pathogen."
+},
+{
+ c:"DISEASES",
+ q:"Which group includes bacteria, viruses, fungi and protozoa?",
+ a:["Pathogens.",
+    "Medicines.",
+    "Healthy habits."],
+ correct:0,
+ e:"Bacteria, viruses, fungi and protozoa are types of pathogens."
+},
+{
+ c:"DISEASES",
+ q:"Where can pathogens live?",
+ a:["Only inside hospitals.",
+    "In soil, water, food and other living things.",
+    "Only in the air."],
+ correct:1,
+ e:"Pathogens live in different places, including soil, water and food."
+},
+{
+ c:"DISEASES",
+ q:"How can pathogens enter our body?",
+ a:["Only through our ears.",
+    "Only when we sleep.",
+    "Through cuts, the nose and mouth, or contaminated food and water."],
+ correct:2,
+ e:"Pathogens can enter through cuts, when we breathe, or through contaminated food and water."
+},
+{
+ c:"DISEASES",
+ q:"What does our defence system do?",
+ a:["It fights pathogens.",
+    "It creates food.",
+    "It makes us taller."],
+ correct:0,
+ e:"Our body's defence system fights pathogens."
+},
+{
+ c:"DISEASES",
+ q:"What are symptoms?",
+ a:["Tests performed in a laboratory.",
+    "Problems a person notices, such as aches, pains and tiredness.",
+    "Medicines used to cure diseases."],
+ correct:1,
+ e:"A person who is ill notices symptoms such as aches, pains and tiredness."
+},
+{
+ c:"DISEASES",
+ q:"What are signs of a disease?",
+ a:["Things we eat.",
+    "Our daily habits.",
+    "Things a medical professional can observe, such as fever or a skin rash."],
+ correct:2,
+ e:"A medical professional looks for signs such as fever or a rash on the skin."
+},
+{
+ c:"DISEASES",
+ q:"What are the three phases of an infectious disease?",
+ a:["Infection, symptoms and convalescence.",
+    "Diagnosis, surgery and exercise.",
+    "Prevention, vaccination and rest."],
+ correct:0,
+ e:"The three phases are infection, symptoms and convalescence."
+},
+{
+ c:"DISEASES",
+ q:"What happens during convalescence?",
+ a:["The person catches the disease.",
+    "The person recovers after the illness.",
+    "The doctor performs an operation."],
+ correct:1,
+ e:"Convalescence is the recovery phase after the illness."
+},
+{
+ c:"DISEASES",
+ q:"Which of these is an infectious disease?",
+ a:["An allergy.",
+    "A broken bone.",
+    "The flu."],
+ correct:2,
+ e:"The flu, COVID-19 and the common cold are examples of infectious diseases."
+},
+{
+ c:"DISEASES",
+ q:"What causes COVID-19?",
+ a:["The SARS-CoV-2 virus.",
+    "A broken bone.",
+    "A poor diet."],
+ correct:0,
+ e:"COVID-19 is caused by the SARS-CoV-2 virus."
+},
+{
+ c:"DISEASES",
+ q:"Can we catch a non-infectious disease from another person?",
+ a:["Yes, always.",
+    "No, non-infectious diseases are not transmitted.",
+    "Only when we share food."],
+ correct:1,
+ e:"Non-infectious diseases are not transmitted, so we cannot catch them."
+},
+{
+ c:"DISEASES",
+ q:"Which of these can cause non-infectious diseases?",
+ a:["Only viruses.",
+    "Only bacteria.",
+    "Accidents, allergies, ageing, diet and cell mutation."],
+ correct:2,
+ e:"These are examples of causes or types of non-infectious diseases in the textbook."
+},
+{
+ c:"DISEASES",
+ q:"What can a poor diet cause?",
+ a:["Malnutrition, undernutrition, overweight and obesity.",
+    "Only infectious diseases.",
+    "Broken bones."],
+ correct:0,
+ e:"A poor diet can cause malnutrition, undernutrition, overweight and obesity."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"What is a diagnosis?",
+ a:["A type of exercise.",
+    "The identification of a disease and its cause.",
+    "A healthy diet."],
+ correct:1,
+ e:"A diagnosis identifies a disease and its cause so that the appropriate treatment can be given."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"What is the first stage of a diagnosis?",
+ a:["The doctor requests tests.",
+    "The patient has an operation.",
+    "The patient describes the symptoms and signs."],
+ correct:2,
+ e:"First, the patient describes the symptoms and signs."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"What happens in the second stage of diagnosis?",
+ a:["The doctor examines the patient.",
+    "The patient takes medicine.",
+    "The patient goes home."],
+ correct:0,
+ e:"In the second stage, the doctor examines the patient."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"Why does the doctor request tests?",
+ a:["To help the patient sleep.",
+    "To identify the disease.",
+    "To measure the patient's height."],
+ correct:1,
+ e:"The doctor requests tests to identify the disease."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"Which is an example of a laboratory test?",
+ a:["An X-ray.",
+    "A scan.",
+    "A blood test."],
+ correct:2,
+ e:"Blood tests and urine analyses are laboratory tests."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"What is a treatment?",
+ a:["A medical procedure used to prevent, cure or alleviate symptoms.",
+    "A way to transmit pathogens.",
+    "A type of infectious disease."],
+ correct:0,
+ e:"A treatment can prevent or cure a disease, or alleviate its symptoms."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"What is surgery?",
+ a:["A type of vaccine.",
+    "An operation on the affected part of the body.",
+    "A laboratory test."],
+ correct:1,
+ e:"Surgery consists of operating on the affected part of the body."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"What do painkillers do?",
+ a:["They prevent every infectious disease.",
+    "They identify a disease.",
+    "They alleviate pain."],
+ correct:2,
+ e:"Painkillers alleviate pain."
+},
+{
+ c:"DIAGNOSIS AND TREATMENT",
+ q:"What can antibiotics cure?",
+ a:["Bacterial infections.",
+    "Every virus.",
+    "All non-infectious diseases."],
+ correct:0,
+ e:"The textbook gives antibiotics as an example of medicines that cure bacterial infections."
+},
+{
+ c:"VACCINES",
+ q:"What is the main purpose of vaccines?",
+ a:["To cure every disease immediately.",
+    "To prepare the body to fight certain infectious diseases.",
+    "To treat broken bones."],
+ correct:1,
+ e:"Vaccines prepare the body to fight against certain infectious diseases."
+},
+{
+ c:"VACCINES",
+ q:"Do vaccines cure or treat a disease?",
+ a:["Yes, all vaccines cure diseases.",
+    "Yes, vaccines are medicines for every illness.",
+    "No, vaccines prepare the body to fight diseases."],
+ correct:2,
+ e:"The textbook explains that vaccines do not cure or treat a disease; they prepare our body to fight it."
+},
+{
+ c:"VACCINES",
+ q:"What are vaccines prepared with?",
+ a:["Dead or weakened pathogens, or fragments that do not cause the disease.",
+    "Sugar and water only.",
+    "Painkillers."],
+ correct:0,
+ e:"Vaccines contain dead or weakened pathogens, or fragments that do not cause the disease."
+},
+{
+ c:"VACCINES",
+ q:"Where are our vaccinations recorded?",
+ a:["In a school diary.",
+    "On our vaccination card.",
+    "In a food diary."],
+ correct:1,
+ e:"Our vaccination card shows the vaccines we have been given."
+},
+{
+ c:"HEALTHY HABITS",
+ q:"How many hours do young people need to sleep every night?",
+ a:["5 to 6 hours.",
+    "6 to 7 hours.",
+    "9 to 11 hours."],
+ correct:2,
+ e:"Young people need to sleep between 9 and 11 hours every night."
+},
+{
+ c:"HEALTHY HABITS",
+ q:"What is part of a balanced diet?",
+ a:["Eating fruit and vegetables every day.",
+    "Eating only sweets.",
+    "Avoiding all types of food."],
+ correct:0,
+ e:"A balanced diet includes fruit and vegetables every day and different types of healthy food."
+},
+{
+ c:"HEALTHY HABITS",
+ q:"What is one benefit of regular physical exercise?",
+ a:["It makes us catch more diseases.",
+    "It strengthens our heart, muscles and joints.",
+    "It means we do not need to sleep."],
+ correct:1,
+ e:"Regular exercise strengthens our heart, muscles and joints."
+},
+{
+ c:"HEALTHY HABITS",
+ q:"Which is a good habit before going to bed?",
+ a:["Watch television all night.",
+    "Eat lots of sweets.",
+    "Turn off screens before bedtime and go to bed at the same time."],
+ correct:2,
+ e:"The textbook recommends turning off screens before bedtime and keeping a regular bedtime."
+},
+{
+ c:"HYGIENE AND SAFETY",
+ q:"What does good hygiene help to prevent?",
+ a:["The spread of infectious diseases.",
+    "All accidents.",
+    "Ageing."],
+ correct:0,
+ e:"Good hygiene helps prevent the spread of infectious diseases and reduces contact with germs."
+},
+{
+ c:"HYGIENE AND SAFETY",
+ q:"Which is an example of personal hygiene?",
+ a:["Collecting rubbish in public places.",
+    "Washing our hands and brushing our teeth.",
+    "Cooking food well."],
+ correct:1,
+ e:"Personal hygiene includes washing our hands, brushing our teeth and showering."
+},
+{
+ c:"HYGIENE AND SAFETY",
+ q:"Which is an example of food hygiene?",
+ a:["Keeping public places clean.",
+    "Brushing our teeth.",
+    "Washing fruit and vegetables and cooking food well."],
+ correct:2,
+ e:"Food hygiene includes washing kitchen utensils, fruit and vegetables, and cooking food well."
+},
+{
+ c:"HYGIENE AND SAFETY",
+ q:"What are drugs?",
+ a:["Substances that harm our physical, mental and social health.",
+    "Healthy foods.",
+    "Medicines that are always harmless."],
+ correct:0,
+ e:"The textbook explains that drugs are substances that harm our physical, mental and social health."
+},
+{
+ c:"HYGIENE AND SAFETY",
+ q:"What is addiction?",
+ a:["A healthy habit.",
+    "A situation in which it is very difficult to stop taking a substance.",
+    "A type of vaccination."],
+ correct:1,
+ e:"Some drugs can cause addiction, which means it is very difficult to stop taking them."
+},
+{
+ c:"FIRST AID",
+ q:"What should you do if you see an accident?",
+ a:["Ignore it.",
+    "Run away without telling anyone.",
+    "Act carefully and quickly, and ask an adult for help."],
+ correct:2,
+ e:"The textbook says to act carefully and quickly, ask an adult for help and call 112 when necessary."
+},
+{
+ c:"FIRST AID",
+ q:"What should you do if a person has a wound with a lot of bleeding?",
+ a:["Press the wound firmly with clean fingers, gauze or your hand.",
+    "Rub the wound.",
+    "Leave the wound uncovered and do nothing."],
+ correct:0,
+ e:"For a lot of bleeding, the textbook advises pressing the wound firmly with clean fingers, gauze or your hand."
+},
+{
+ c:"FIRST AID",
+ q:"Why should we wash a wound with warm water and soap?",
+ a:["To make it bleed more.",
+    "To avoid infection.",
+    "To make it bigger."],
+ correct:1,
+ e:"The textbook recommends washing a wound with warm water and soap to avoid infection."
+},
+{
+ c:"FIRST AID",
+ q:"What should you do if someone has breathed in, touched or swallowed a toxic substance?",
+ a:["Make them vomit immediately.",
+    "Give them sweets.",
+    "Call 112 and do not make them vomit unless advised by a doctor."],
+ correct:2,
+ e:"The textbook says to call 112 and not make the person vomit unless a doctor advises it."
+},
+{
+ c:"FIRST AID",
+ q:"What should you do for heatstroke?",
+ a:["Call 112, remove the person's clothing and apply wet towels.",
+    "Cover the person with warm blankets.",
+    "Make the person run."],
+ correct:0,
+ e:"The textbook advises calling 112, removing clothing and applying wet towels. Only give water if the person is fully conscious."
+},
+{
+ c:"FIRST AID",
+ q:"What can you do to reduce swelling from a bruise?",
+ a:["Rub the bruise hard.",
+    "Apply ice cubes wrapped in a cloth for a maximum of 20 minutes.",
+    "Put very hot water on it."],
+ correct:1,
+ e:"The textbook recommends applying ice wrapped in a cloth for a maximum of 20 minutes."
+},
+{
+ c:"FIRST AID",
+ q:"How should you help someone with a minor burn?",
+ a:["Put ice directly on the burn.",
+    "Rub the burn.",
+    "Run cold water on it for 10–15 minutes and clean it gently."],
+ correct:2,
+ e:"The textbook recommends running cold water on the burn for 10–15 minutes and cleaning it gently. Call a doctor if a blister appears."
+},
+{
+ c:"PREVENTING ACCIDENTS",
+ q:"What should you do before crossing the road?",
+ a:["Look carefully in both directions.",
+    "Run without looking.",
+    "Look only to the left."],
+ correct:0,
+ e:"Always look carefully in both directions before crossing the road."
+},
+{
+ c:"PREVENTING ACCIDENTS",
+ q:"How can you prevent accidents at home?",
+ a:["Run in the kitchen.",
+    "Never touch hot ovens or stoves and keep toys tidy.",
+    "Touch electric cables with wet hands."],
+ correct:1,
+ e:"The textbook recommends avoiding hot ovens and stoves, keeping toys tidy and not touching electric cables with wet hands."
+},
+{
+ c:"PREVENTING ACCIDENTS",
+ q:"What should you do when swimming in a pool or the sea?",
+ a:["Jump into the water without checking.",
+    "Run around the pool.",
+    "Enter the water slowly."],
+ correct:2,
+ e:"The textbook says to enter the water slowly when swimming in the sea or pool."
+}
+];
+
+let exam = [];
+let index = 0;
+let correctCount = 0;
+let mistakes = [];
+let answered = false;
+
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startExam() {
+  exam = shuffle(questions);
+  index = 0;
+  correctCount = 0;
+  mistakes = [];
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("resultScreen").style.display = "none";
+  document.getElementById("examScreen").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const item = exam[index];
+  document.getElementById("counter").textContent =
+    `Question ${index + 1} of ${exam.length}`;
+  document.getElementById("score").textContent =
+    `Correct answers: ${correctCount}`;
+  document.getElementById("progressBar").style.width =
+    `${(index / exam.length) * 100}%`;
+  document.getElementById("category").textContent = item.c;
+  document.getElementById("question").textContent = item.q;
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("feedback").innerHTML = "";
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").textContent =
+    index === exam.length - 1 ? "SEE MY RESULTS →" : "NEXT QUESTION →";
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  const letters = ["A", "B", "C"];
+  const shuffledOptions = shuffle(
+    item.a.map((text, originalIndex) => ({
+      text,
+      originalIndex
+    }))
+  );
+
+  shuffledOptions.forEach((option, i) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = `${letters[i]}. ${option.text}`;
+    button.onclick = () => selectAnswer(button, option.originalIndex);
+    options.appendChild(button);
+  });
+}
+
+function selectAnswer(button, selected) {
+  if (answered) return;
+  answered = true;
+
+  const item = exam[index];
+  const buttons = [...document.querySelectorAll(".option")];
+  const isCorrect = selected === item.correct;
+
+  if (isCorrect) {
+    correctCount++;
+    button.classList.add("correct");
+  } else {
+    button.classList.add("wrong");
+    buttons.forEach(btn => {
+      const optionText = btn.textContent.substring(3);
+      if (optionText === item.a[item.correct]) {
+        btn.classList.add("correct");
+      }
+    });
+    mistakes.push({
+      question: item.q,
+      yourAnswer: item.a[selected],
+      correctAnswer: item.a[item.correct],
+      explanation: item.e
+    });
+  }
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  const feedback = document.getElementById("feedback");
+  feedback.className = "feedback show " + (isCorrect ? "good" : "bad");
+  feedback.innerHTML = isCorrect
+    ? `<strong>✓ CORRECT! Well done!</strong>${item.e}`
+    : `<strong>✗ NOT QUITE! Keep learning!</strong>
+       <p>Your answer: ${item.a[selected]}</p>
+       <p><b>Correct answer:</b> ${item.a[item.correct]}</p>
+       <p>${item.e}</p>`;
+
+  document.getElementById("score").textContent =
+    `Correct answers: ${correctCount}`;
+  document.getElementById("nextBtn").disabled = false;
+  document.getElementById("progressBar").style.width =
+    `${((index + 1) / exam.length) * 100}%`;
+}
+
+function nextQuestion() {
+  if (!answered) return;
+  index++;
+  if (index >= exam.length) {
+    showResults();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById("examScreen").style.display = "none";
+  const result = document.getElementById("resultScreen");
+  result.style.display = "block";
+
+  const total = exam.length;
+  const percentage = Math.round(correctCount / total * 100);
+  const grade = (correctCount / total * 10).toFixed(1);
+
+  document.getElementById("finalScore").textContent = percentage + "%";
+  document.getElementById("rightCount").textContent = correctCount;
+  document.getElementById("wrongCount").textContent = total - correctCount;
+  document.getElementById("grade").textContent = grade + "/10";
+
+  let title, message, icon;
+  if (percentage >= 90) {
+    title = "EXCELLENT! 🏆";
+    message = "Amazing work! You know this unit very well.";
+    icon = "🏆";
+  } else if (percentage >= 75) {
+    title = "VERY GOOD! ⭐";
+    message = "Great job! Review your mistakes to improve.";
+    icon = "⭐";
+  } else if (percentage >= 50) {
+    title = "GOOD EFFORT! 💪";
+    message = "You are learning! Practise the questions you missed.";
+    icon = "💪";
+  } else {
+    title = "KEEP PRACTISING! 📚";
+    message = "Read the explanations and try the exam again.";
+    icon = "📚";
+  }
+
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMessage").textContent = message;
+  document.getElementById("resultIcon").textContent = icon;
+
+  const review = document.getElementById("review");
+  review.innerHTML = "";
+
+  if (mistakes.length === 0) {
+    review.innerHTML = "<h3>Perfect! No mistakes. 🎉</h3>";
+  } else {
+    review.innerHTML = `<h3>📖 Review your mistakes (${mistakes.length})</h3>
+      <p class="small">Read these questions again and remember the correct answers.</p>`;
+    mistakes.forEach((mistake, i) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <b>${i + 1}. ${mistake.question}</b>
+        <p class="your">Your answer: ${mistake.yourAnswer}</p>
+        <p class="answer">Correct answer: ${mistake.correctAnswer}</p>
+        <p>${mistake.explanation}</p>`;
+      review.appendChild(div);
+    });
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function restartExam() {
+  startExam();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function quitExam() {
+  if (confirm("Do you want to exit this exam? Your progress will be lost.")) {
+    document.getElementById("examScreen").style.display = "none";
+    document.getElementById("startScreen").style.display = "block";
+  }
+}
+</script>
+</body>
+</html>
