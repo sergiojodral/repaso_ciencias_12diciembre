@@ -1,12 +1,301 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Unit 4 - Exam Practice</title>
+<style>
+:root {
+  --blue: #2469a6;
+  --dark: #183b5b;
+  --light: #edf4fb;
+  --green: #168653;
+  --red: #d94b4b;
+  --text: #26364a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #edf3f9;
+  color: var(--text);
+}
+header {
+  background: linear-gradient(135deg,#174b82,#3284c7);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+header h1 { margin: 0 0 8px; font-size: 29px; }
+header p { margin: 0; font-size: 15px; }
+.container {
+  max-width: 760px;
+  margin: 25px auto;
+  padding: 0 14px;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 5px 22px #19395716;
+}
+.center { text-align: center; }
+.emoji { font-size: 55px; }
+h2 { color: var(--blue); }
+.info, .stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+.info div, .stats div {
+  background: var(--light);
+  padding: 15px 5px;
+  border-radius: 12px;
+}
+.info strong, .stats strong {
+  display: block;
+  font-size: 24px;
+  color: var(--blue);
+}
+.info span, .stats span {
+  font-size: 11px;
+  color: #66788c;
+}
+button { font-family: inherit; cursor: pointer; }
+.main {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 11px;
+  padding: 14px 22px;
+  font-weight: bold;
+  font-size: 15px;
+}
+.main:hover { filter: brightness(1.1); }
+.secondary { background: #e8eef5; color: #34465b; }
+.main:disabled { background: #aebdca; cursor: not-allowed; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #6b7b8d;
+  font-size: 14px;
+  margin-bottom: 13px;
+}
+.bar {
+  height: 10px;
+  background: #e4ebf3;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+.bar div {
+  height: 100%;
+  width: 0;
+  background: #26966a;
+  transition: width .3s;
+}
+.tag {
+  display: inline-block;
+  background: #e7f2ff;
+  color: var(--blue);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.question {
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 18px 0 22px;
+}
+.round-label {
+  color: #75869a;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.options { display: grid; gap: 12px; }
+.option {
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border: 2px solid #dce5ef;
+  background: white;
+  border-radius: 12px;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.4;
+  transition: .15s;
+}
+.option:hover:not(:disabled) {
+  border-color: #3284c7;
+  background: #f4f9ff;
+}
+.option:disabled { opacity: 1; cursor: default; }
+.option.correct {
+  background: #e8f7ed;
+  border-color: var(--green);
+  color: #126b40;
+  font-weight: bold;
+}
+.option.wrong {
+  background: #fff0f0;
+  border-color: var(--red);
+  color: #a52e2e;
+}
+.feedback {
+  display: none;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+.feedback.show { display: block; }
+.feedback.good {
+  background: #e8f7ed;
+  border-left: 5px solid var(--green);
+}
+.feedback.bad {
+  background: #fff0f0;
+  border-left: 5px solid var(--red);
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+.result { display: none; text-align: center; }
+.circle {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: #e8f3ff;
+  border: 9px solid #3284c7;
+  display: grid;
+  place-items: center;
+  margin: 22px auto;
+  font-size: 35px;
+  font-weight: bold;
+  color: var(--blue);
+}
+.review { text-align: left; margin-top: 25px; }
+.review-item {
+  background: #f5f7fa;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+  border-left: 4px solid var(--red);
+  line-height: 1.5;
+}
+.right { color: var(--green); font-weight: bold; }
+.wrongText { color: #bd3838; }
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #77869a;
+  font-size: 12px;
+}
+@media(max-width:500px) {
+  .card { padding: 18px; }
+  .question { font-size: 20px; }
+  .actions { flex-direction: column; }
+  .actions button { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🩺 SCIENCE - UNIT 4</h1>
+  <p>Health and healthy habits · Year 5</p>
+</header>
+
+<main class="container">
+
+<section class="card center" id="start">
+  <div class="emoji">📚</div>
+  <h2>Let's prepare for the exam!</h2>
+  <p>
+    Practise the 10 official study questions.
+    Each question appears three times with different answer options.
+  </p>
+
+  <div class="info">
+    <div><strong>30</strong><span>QUESTIONS</span></div>
+    <div><strong>3</strong><span>OPTIONS</span></div>
+    <div><strong>10</strong><span>POINTS</span></div>
+  </div>
+
+  <p>Read carefully and choose the best answer!</p>
+  <button class="main" onclick="startExam()">START EXAM →</button>
+</section>
+
+<section class="card" id="exam" style="display:none">
+  <div class="top">
+    <span id="counter">Question 1 of 30</span>
+    <span id="score">Correct: 0</span>
+  </div>
+
+  <div class="bar"><div id="progress"></div></div>
+
+  <span class="tag">OFFICIAL STUDY QUESTION</span>
+  <div class="round-label" id="roundLabel"></div>
+  <h2 class="question" id="question"></h2>
+
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+
+  <div class="actions">
+    <button class="main secondary" onclick="exitExam()">EXIT</button>
+    <button class="main" id="next" onclick="nextQuestion()" disabled>
+      NEXT QUESTION →
+    </button>
+  </div>
+</section>
+
+<section class="card result" id="result">
+  <div class="emoji" id="resultEmoji">🏆</div>
+  <h2 id="resultTitle">Exam completed!</h2>
+  <p id="resultMessage"></p>
+
+  <div class="circle" id="percentage">100%</div>
+
+  <div class="stats">
+    <div><strong id="correctTotal">0</strong><span>CORRECT</span></div>
+    <div><strong id="wrongTotal">0</strong><span>INCORRECT</span></div>
+    <div><strong id="grade">0/10</strong><span>GRADE</span></div>
+  </div>
+
+  <button class="main" onclick="startExam()">TRY AGAIN ↻</button>
+
+  <div class="review" id="review"></div>
+</section>
+
+</main>
+
+<footer>
+  SCIENCE UNIT 4 · Exactly 10 official questions · 3 practice rounds
+</footer>
+
+<script>
+/*
+  IMPORTANTE:
+  Solo existen los diez enunciados oficiales.
+  Cada uno tiene tres rondas de opciones diferentes.
+*/
+
 const questions = [
 {
  q:"What is health?",
  correct:"A state of complete physical, mental and social well-being.",
  sets:[
- ["Only being free from illnesses.","Being physically strong and doing exercise.","Having no physical problems."],
- ["Eating healthy food and doing sport.","Feeling happy all the time.","Never getting ill."],
- ["A state of complete physical, mental and social well-being.","Only having a healthy body.","Being free from all accidents."]
+  ["Only being free from illnesses.","Being physically strong and doing exercise."],
+  ["Eating healthy food and doing sport.","Feeling happy all the time."],
+  ["Only having a healthy body.","Being free from all accidents."]
  ],
  explanation:"The WHO defines health as a state of complete physical, mental and social well-being."
 },
@@ -14,9 +303,9 @@ const questions = [
  q:"When do we call the emergency services?",
  correct:"When we need urgent medical attention.",
  sets:[
- ["When we need a routine check-up.","When we want a vaccination.","When we need a normal appointment."],
- ["When we want medical advice about a healthy diet.","When we need to buy medicine.","When we need a routine examination."],
- ["When we need urgent medical attention.","When we want to brush our teeth.","When we need a normal check-up."]
+  ["When we need a routine check-up.","When we want a vaccination."],
+  ["When we need to buy medicine.","When we need a normal appointment."],
+  ["When we want medical advice about a healthy diet.","When we need a routine examination."]
  ],
  explanation:"We call the emergency services when we need urgent medical attention."
 },
@@ -24,9 +313,9 @@ const questions = [
  q:"What are pathogens?",
  correct:"Germs and viruses that can cause disease in humans.",
  sets:[
- ["Medicines that cure diseases.","Healthy habits that protect our body.","Organs that help us breathe."],
- ["Treatments used in hospitals.","Nutrients found in food.","Vaccines that prevent diseases."],
- ["Germs and viruses that can cause disease in humans.","Doctors and nurses who treat patients.","Symptoms such as fever and pain."]
+  ["Medicines that cure diseases.","Healthy habits that protect our body."],
+  ["Treatments used in hospitals.","Nutrients found in food."],
+  ["Doctors and nurses who treat patients.","Symptoms such as fever and pain."]
  ],
  explanation:"Pathogens are germs and viruses that can cause disease. Examples include bacteria, viruses, fungi and protozoa."
 },
@@ -34,9 +323,9 @@ const questions = [
  q:"What are the phases of an infection?",
  correct:"Infection, symptoms and convalescence.",
  sets:[
- ["Diagnosis, surgery and treatment.","Prevention, vaccination and recovery.","Exercise, rest and healthy eating."],
- ["Symptoms, treatment and vaccination.","Hospital care, primary care and emergency care.","Germs, medicines and vaccines."],
- ["Infection, symptoms and convalescence.","Diagnosis, surgery and recovery.","Prevention, symptoms and treatment."]
+  ["Diagnosis, surgery and treatment.","Prevention, vaccination and recovery."],
+  ["Symptoms, treatment and vaccination.","Hospital care, primary care and emergency care."],
+  ["Diagnosis, surgery and recovery.","Prevention, symptoms and treatment."]
  ],
  explanation:"The three phases of an infectious disease are infection, symptoms and convalescence."
 },
@@ -44,9 +333,9 @@ const questions = [
  q:"Treatment is a medical procedure used to...",
  correct:"Prevent, cure or alleviate the symptoms of a disease.",
  sets:[
- ["Identify a disease and its cause only.","Transmit pathogens to other people.","Make people sleep more hours."],
- ["Only prevent accidents.","Only identify symptoms.","Help pathogens reproduce."],
- ["Prevent, cure or alleviate the symptoms of a disease.","Only diagnose an illness.","Measure physical exercise."]
+  ["Identify a disease and its cause only.","Transmit pathogens to other people."],
+  ["Only prevent accidents.","Only identify symptoms."],
+  ["Help pathogens reproduce.","Measure physical exercise."]
  ],
  explanation:"A treatment is used to prevent or cure a disease, or alleviate its symptoms."
 },
@@ -54,9 +343,9 @@ const questions = [
  q:"The vaccinations we are given are recorded on...",
  correct:"Our vaccination card.",
  sets:[
- ["Our school report.","Our medical prescription.","Our identity card."],
- ["Our hospital appointment.","Our health diary.","Our school notebook."],
- ["Our vaccination card.","Our shopping list.","Our medical test results."]
+  ["Our school report.","Our medical prescription."],
+  ["Our hospital appointment.","Our health diary."],
+  ["Our identity card.","Our school notebook."]
  ],
  explanation:"Our vaccination card shows the vaccines we have been given."
 },
@@ -64,9 +353,9 @@ const questions = [
  q:"How many hours do young people need to sleep every night?",
  correct:"9 to 11 hours.",
  sets:[
- ["5 to 6 hours.","6 to 7 hours.","12 to 14 hours."],
- ["7 to 8 hours.","4 to 5 hours.","5 to 7 hours."],
- ["9 to 11 hours.","6 to 8 hours.","3 to 4 hours."]
+  ["5 to 6 hours.","6 to 7 hours."],
+  ["7 to 8 hours.","4 to 5 hours."],
+  ["6 to 8 hours.","3 to 4 hours."]
  ],
  explanation:"Young people need to sleep between 9 and 11 hours every night."
 },
@@ -74,9 +363,9 @@ const questions = [
  q:"What is the telephone number for the emergency care services in Spain?",
  correct:"112",
  sets:[
- ["911","999","101"],
- ["061","091","100"],
- ["112","911","999"]
+  ["911","999"],
+  ["061","091"],
+  ["101","100"]
  ],
  explanation:"112 is the emergency telephone number in Spain and in all countries of the European Union."
 },
@@ -84,9 +373,9 @@ const questions = [
  q:"What does good hygiene help to prevent?",
  correct:"The spread of infectious diseases.",
  sets:[
- ["Ageing.","All accidents.","Broken bones."],
- ["Mental health problems.","All non-infectious diseases.","The need to sleep."],
- ["The spread of infectious diseases.","All illnesses caused by ageing.","All physical injuries."]
+  ["Ageing.","Broken bones."],
+  ["Mental health problems.","All non-infectious diseases."],
+  ["All physical injuries.","All illnesses caused by ageing."]
  ],
  explanation:"Good hygiene helps prevent the spread of infectious diseases and reduces our contact with germs."
 },
@@ -94,227 +383,248 @@ const questions = [
  q:"How would you help someone with a minor burn?",
  correct:"Run cold water on the burn for 10–15 minutes and clean it gently.",
  sets:[
- ["Rub the burn with a towel.","Put ice directly on the burn.","Cover it with hot water."],
- ["Scratch the burn gently.","Apply ice directly to the skin.","Leave the burn without cleaning it."],
- ["Run cold water on the burn for 10–15 minutes and clean it gently.","Rub the burn firmly.","Wash it with very hot water."]
+  ["Rub the burn with a towel.","Put ice directly on the burn."],
+  ["Scratch the burn gently.","Apply ice directly to the skin."],
+  ["Rub the burn firmly.","Wash it with very hot water."]
  ],
  explanation:"Run cold water on the burn for 10–15 minutes and clean it gently. If a blister appears, call a doctor."
 }
 ];
 
-let examQuestions=[];
-let current=0;
-let correctCount=0;
-let mistakes=[];
-let answered=false;
+let examQuestions = [];
+let current = 0;
+let correctCount = 0;
+let mistakes = [];
+let answered = false;
 
-function shuffle(array){
- const copy=[...array];
- for(let i=copy.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [copy[i],copy[j]]=[copy[j],copy[i]];
- }
- return copy;
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
-function startExam(){
- examQuestions=shuffle(
-  questions.flatMap((question,index)=>
-   question.sets.map((set,round)=>({
-    ...question,
-    distractors:set,
-    originalIndex:index,
-    round:round+1
-   }))
-  )
- );
+function startExam() {
+  // Tres apariciones de cada una de las diez preguntas.
+  examQuestions = shuffle(
+    questions.flatMap((question, index) =>
+      question.sets.map((set, round) => ({
+        q: question.q,
+        correct: question.correct,
+        distractors: set,
+        explanation: question.explanation,
+        originalIndex: index,
+        round: round + 1
+      }))
+    )
+  );
 
- current=0;
- correctCount=0;
- mistakes=[];
+  current = 0;
+  correctCount = 0;
+  mistakes = [];
 
- document.getElementById("start").style.display="none";
- document.getElementById("result").style.display="none";
- document.getElementById("exam").style.display="block";
+  document.getElementById("start").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("exam").style.display = "block";
 
- showQuestion();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function showQuestion(){
- answered=false;
- const item=examQuestions[current];
-
- document.getElementById("counter").textContent=
-  `Question ${current+1} of ${examQuestions.length}`;
-
- document.getElementById("score").textContent=
-  `Correct: ${correctCount}`;
-
- document.getElementById("progress").style.width=
-  `${current/examQuestions.length*100}%`;
-
- document.getElementById("question").textContent=item.q;
-
- const feedback=document.getElementById("feedback");
- feedback.className="feedback";
- feedback.innerHTML="";
-
- const next=document.getElementById("next");
- next.disabled=true;
- next.textContent=current===examQuestions.length-1
-  ?"SEE RESULTS →":"NEXT QUESTION →";
-
- const options=document.getElementById("options");
- options.innerHTML="";
-
- const answers=shuffle([
-  {text:item.correct,isCorrect:true},
-  ...item.distractors.map(text=>({text,isCorrect:false}))
- ]);
-
- const letters=["A","B","C","D"];
-
- answers.forEach((answer,i)=>{
-  const button=document.createElement("button");
-  button.className="option";
-  button.textContent=letters[i]+". "+answer.text;
-  button.onclick=()=>selectAnswer(button,answer);
-  options.appendChild(button);
- });
-}
-
-function selectAnswer(button,selected){
- if(answered)return;
- answered=true;
-
- const item=examQuestions[current];
- const isCorrect=selected.isCorrect;
-
- if(isCorrect){
-  correctCount++;
-  button.classList.add("correct");
- }else{
-  button.classList.add("wrong");
-
-  document.querySelectorAll(".option").forEach(btn=>{
-   if(btn.textContent.substring(3)===item.correct){
-    btn.classList.add("correct");
-   }
-  });
-
-  mistakes.push({
-   question:item.q,
-   selected:selected.text,
-   correct:item.correct,
-   explanation:item.explanation
-  });
- }
-
- document.querySelectorAll(".option").forEach(btn=>{
-  btn.disabled=true;
- });
-
- const feedback=document.getElementById("feedback");
- feedback.className="feedback show "+(isCorrect?"good":"bad");
-
- if(isCorrect){
-  feedback.innerHTML=
-   `<strong>✓ CORRECT! Well done!</strong><p>${item.explanation}</p>`;
- }else{
-  feedback.innerHTML=
-   `<strong>✗ NOT QUITE!</strong>
-    <p>Your answer: ${selected.text}</p>
-    <p><b>Correct answer:</b> ${item.correct}</p>
-    <p>${item.explanation}</p>`;
- }
-
- document.getElementById("score").textContent=
-  `Correct: ${correctCount}`;
-
- document.getElementById("progress").style.width=
-  `${(current+1)/examQuestions.length*100}%`;
-
- document.getElementById("next").disabled=false;
-}
-
-function nextQuestion(){
- if(!answered)return;
-
- current++;
-
- if(current===examQuestions.length){
-  showResults();
- }else{
   showQuestion();
- }
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function showResults(){
- document.getElementById("exam").style.display="none";
- document.getElementById("result").style.display="block";
+function showQuestion() {
+  answered = false;
+  const item = examQuestions[current];
 
- const total=examQuestions.length;
- const wrong=total-correctCount;
- const percentage=Math.round(correctCount/total*100);
- const grade=(correctCount/total*10).toFixed(1);
+  document.getElementById("counter").textContent =
+    `Question ${current + 1} of ${examQuestions.length}`;
 
- document.getElementById("percentage").textContent=percentage+"%";
- document.getElementById("correctTotal").textContent=correctCount;
- document.getElementById("wrongTotal").textContent=wrong;
- document.getElementById("grade").textContent=grade+"/10";
+  document.getElementById("score").textContent =
+    `Correct: ${correctCount}`;
 
- let title,message,emoji;
+  document.getElementById("progress").style.width =
+    `${current / examQuestions.length * 100}%`;
 
- if(correctCount===total){
-  title="PERFECT! 🏆";
-  message="Excellent! You know all the answers!";
-  emoji="🏆";
- }else if(percentage>=80){
-  title="VERY GOOD! ⭐";
-  message="Great work! Review your mistakes and try again.";
-  emoji="⭐";
- }else if(percentage>=50){
-  title="GOOD EFFORT! 💪";
-  message="You are learning. Keep practising!";
-  emoji="💪";
- }else{
-  title="KEEP STUDYING! 📚";
-  message="Read the explanations and try the exam again.";
-  emoji="📚";
- }
+  document.getElementById("question").textContent = item.q;
 
- document.getElementById("resultTitle").textContent=title;
- document.getElementById("resultMessage").textContent=message;
- document.getElementById("resultEmoji").textContent=emoji;
+  document.getElementById("roundLabel").textContent =
+    `Practice version ${item.round} of 3`;
 
- const review=document.getElementById("review");
- review.innerHTML="";
+  const feedback = document.getElementById("feedback");
+  feedback.className = "feedback";
+  feedback.innerHTML = "";
 
- if(mistakes.length===0){
-  review.innerHTML="<h3>🎉 No mistakes! Excellent work!</h3>";
- }else{
-  review.innerHTML=`<h3>📖 Review your mistakes (${mistakes.length})</h3>
-  <p>Read the correct answers carefully.</p>`;
+  const next = document.getElementById("next");
+  next.disabled = true;
+  next.textContent = current === examQuestions.length - 1
+    ? "SEE RESULTS →"
+    : "NEXT QUESTION →";
 
-  mistakes.forEach((m,i)=>{
-   const div=document.createElement("div");
-   div.className="review-item";
-   div.innerHTML=`
-    <strong>${i+1}. ${m.question}</strong>
-    <p class="wrongText">Your answer: ${m.selected}</p>
-    <p class="right">Correct answer: ${m.correct}</p>
-    <p>${m.explanation}</p>`;
-   review.appendChild(div);
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  const answers = shuffle([
+    {text:item.correct, isCorrect:true},
+    ...item.distractors.map(text => ({
+      text,
+      isCorrect:false
+    }))
+  ]);
+
+  const letters = ["A","B","C"];
+
+  answers.forEach((answer, i) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = letters[i] + ". " + answer.text;
+    button.onclick = () => selectAnswer(button, answer);
+    options.appendChild(button);
   });
- }
-
- window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function exitExam(){
- if(confirm("Do you want to exit? Your progress will be lost.")){
-  document.getElementById("exam").style.display="none";
-  document.getElementById("start").style.display="block";
- }
+function selectAnswer(button, selected) {
+  if (answered) return;
+  answered = true;
+
+  const item = examQuestions[current];
+  const isCorrect = selected.isCorrect;
+
+  if (isCorrect) {
+    correctCount++;
+    button.classList.add("correct");
+  } else {
+    button.classList.add("wrong");
+
+    document.querySelectorAll(".option").forEach(btn => {
+      if (btn.textContent.substring(3) === item.correct) {
+        btn.classList.add("correct");
+      }
+    });
+
+    mistakes.push({
+      question:item.q,
+      selected:selected.text,
+      correct:item.correct,
+      explanation:item.explanation
+    });
+  }
+
+  document.querySelectorAll(".option").forEach(btn => {
+    btn.disabled = true;
+  });
+
+  const feedback = document.getElementById("feedback");
+  feedback.className =
+    "feedback show " + (isCorrect ? "good" : "bad");
+
+  if (isCorrect) {
+    feedback.innerHTML =
+      `<strong>✓ CORRECT! Well done!</strong>
+       <p>${item.explanation}</p>`;
+  } else {
+    feedback.innerHTML =
+      `<strong>✗ NOT QUITE!</strong>
+       <p>Your answer: ${selected.text}</p>
+       <p><b>Correct answer:</b> ${item.correct}</p>
+       <p>${item.explanation}</p>`;
+  }
+
+  document.getElementById("score").textContent =
+    `Correct: ${correctCount}`;
+
+  document.getElementById("progress").style.width =
+    `${(current + 1) / examQuestions.length * 100}%`;
+
+  document.getElementById("next").disabled = false;
 }
+
+function nextQuestion() {
+  if (!answered) return;
+
+  current++;
+
+  if (current === examQuestions.length) {
+    showResults();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById("exam").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  const total = examQuestions.length;
+  const wrong = total - correctCount;
+  const percentage = Math.round(correctCount / total * 100);
+  const grade = (correctCount / total * 10).toFixed(1);
+
+  document.getElementById("percentage").textContent =
+    percentage + "%";
+  document.getElementById("correctTotal").textContent =
+    correctCount;
+  document.getElementById("wrongTotal").textContent =
+    wrong;
+  document.getElementById("grade").textContent =
+    grade + "/10";
+
+  let title, message, emoji;
+
+  if (correctCount === total) {
+    title = "PERFECT! 🏆";
+    message = "Excellent! You know all the answers!";
+    emoji = "🏆";
+  } else if (percentage >= 80) {
+    title = "VERY GOOD! ⭐";
+    message = "Great work! Review your mistakes and try again.";
+    emoji = "⭐";
+  } else if (percentage >= 50) {
+    title = "GOOD EFFORT! 💪";
+    message = "You are learning. Keep practising!";
+    emoji = "💪";
+  } else {
+    title = "KEEP STUDYING! 📚";
+    message = "Read the explanations and try the exam again.";
+    emoji = "📚";
+  }
+
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMessage").textContent = message;
+  document.getElementById("resultEmoji").textContent = emoji;
+
+  const review = document.getElementById("review");
+  review.innerHTML = "";
+
+  if (mistakes.length === 0) {
+    review.innerHTML =
+      "<h3>🎉 No mistakes! Excellent work!</h3>";
+  } else {
+    review.innerHTML =
+      `<h3>📖 Review your mistakes (${mistakes.length})</h3>
+       <p>Read the correct answers carefully.</p>`;
+
+    mistakes.forEach((m, i) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <strong>${i + 1}. ${m.question}</strong>
+        <p class="wrongText">Your answer: ${m.selected}</p>
+        <p class="right">Correct answer: ${m.correct}</p>
+        <p>${m.explanation}</p>`;
+      review.appendChild(div);
+    });
+  }
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function exitExam() {
+  if (confirm("Do you want to exit? Your progress will be lost.")) {
+    document.getElementById("exam").style.display = "none";
+    document.getElementById("start").style.display = "block";
+  }
+}
+</script>
+</body>
+</html>
